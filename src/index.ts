@@ -18,8 +18,9 @@ import type {} from '@deepseek-ai/dsh-permission-presets'
 // 引入 declaration merging：ctx.sessionProjections 服务与 ProjectionDefinition 契约。
 // 0.2.2 起 host-only 投影不再需要类型表声明（SessionProjectionStateMap 已移除）。
 import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-// 引入 declaration merging：'tool/ptc-dispatch' 事件类型由 PTC 执行器包扩展（0.2.2 起从核心包移出）。
-import type {} from '@deepseek-ai/dsh-tool-executor-ptc/types'
+// 引入 declaration merging：'tool/ptc-dispatch' 事件类型由 PTC 注册表包扩展
+// （0.2.2 起从核心包移出到执行器包；0.2.3-alpha.3 起执行器改为可组合 Native/PTC 注册表，声明迁至 dsh-tool-registry-ptc）。
+import type {} from '@deepseek-ai/dsh-tool-registry-ptc/types'
 import type { ClassifierInput, ClassifierTokenUsage, ManagedMode, SafetyClassifier } from './types.js'
 import { createApprovalTrail, type ApprovalDecision, type ApprovalLayer } from './trail.js'
 import type { UiLocale } from './i18n.js'
