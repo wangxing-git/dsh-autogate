@@ -594,7 +594,8 @@ function TrailPanel(props: any) {
 }
 
 // ==== apply ====
-const inject = ['slots', 'locale', 'connection', 'sessions', 'uiSession', 'remote', 'remote.session', 'remote.settings', 'remote.llm']
+// DSH 0.4.0 起 Cordis 关联服务键名由 `.` 改为 `:`（属性访问写法 ctx.remote.<ns> 不变）。
+const inject = ['slots', 'locale', 'connection', 'sessions', 'uiSession', 'remote', 'remote:session', 'remote:settings', 'remote:llm']
 
 function apply(ctx: any) {
   injectCss()
