@@ -5,8 +5,9 @@ import type { UiLocale } from './i18n.js';
  * 消息来源声明。DSH 0.1.7 起 MessageSourceMap 不再有通用的 `plugin` 兜底 kind，
  * 改为「每个生产者在自己模块里声明」（declaration merging，见官方 ptc-mode 同款做法）。
  * 本插件的 L1 分类调用是插件发起的独立 LLM 请求，不属于任何会话内生产者，故自定义 kind。
+ * DSH 0.4.0-alpha.3 起合并目标改为 `@deepseek-ai/dsh-llm/types`（根入口声明会与官方合并冲突）。
  */
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@deepseek-ai/dsh-llm/types' {
     interface MessageSourceMap {
         /** autogate 的 L1 安全分类调用（插件发起的独立审查请求）。 */
         'autogate-classifier': {
