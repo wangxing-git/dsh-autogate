@@ -46,6 +46,7 @@
     }
   },
   "scripts": {
+    "check:lib": "npm run build && git diff --exit-code -- lib",
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.client.json && node scripts/build-client.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json",
     "test": "vitest run",
